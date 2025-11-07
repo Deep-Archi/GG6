@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GarageGoods</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* ===== POSTER-STYLE GREEN DESIGN SYSTEM ===== */
+    
+    /* Color Palette - Green-led poster theme */
+    :root{
+      --green-main: #0D5C3D;
+      --mustard: #F6B21A;
+      --brick-red: #D44B2A;
+      --cream: #F6EAD5;
+      --charcoal: #131313;
+      --accent-blue: #2051A8;
+      
+      --text-primary: #131313;
+      --text-secondary: #666A73;
+      
+      /* Spacing & Typography */
+      --radius-card: 4px;
+      --radius-pill: 999px;
+      --radius-input: 4px;
+      --spacing-xs: 8px;
+      --spacing-sm: 16px;
+      --spacing-md: 24px;
+      --spacing-lg: 40px;
+      --spacing-xl: 64px;
+    }
+    
+    *{box-sizing:border-box; margin:0; padding:0}
+    html,body{height:100%}
+    
+    /* Solid cream background - poster style */
+    body{
+      margin:0;
+      min-height: 100vh;
+      background: var(--cream);
+      color: var(--text-primary);
+      font: 16px/1.7 system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+      display:flex; 
+      flex-direction:column; 
+      min-height:100%;
+      position:relative;
+    }
+    
+    /* Header band - full-width green */
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--green-main);
+      color: var(--cream);
+      display:flex; 
+      align-items:center; 
+      justify-content:space-between;
+      padding: var(--spacing-md) var(--spacing-lg);
+      border-bottom: 3px solid var(--charcoal);
+    }
+    .logo{
+      display:flex; 
+      align-items:center; 
+      gap:12px; 
+      color: var(--cream); 
+      text-decoration:none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .logo-mark{
+      width:44px; 
+      height:44px; 
+      border-radius:4px;
+      background: var(--mustard);
+      display:grid; 
+      place-items:center; 
+      color: var(--charcoal); 
+      font-weight:900;
+      font-size: 1.2rem;
+    }
+    .logo span{font-size:1.1rem; letter-spacing:.2px; font-weight:700}
+    
+    /* Main content - poster-style vertical bands */
+    main{
+      flex:1; 
+      display:flex; 
+      flex-direction:column;
+      padding: 0;
+      width: 100%;
+    }
+    
+    /* Hero band - green horizontal band */
+    .hero-section {
+      background: var(--green-main);
+      color: var(--cream);
+      padding: var(--spacing-xl) var(--spacing-lg);
+      text-align: center;
+      border-bottom: 3px solid var(--charcoal);
+    }
+    
+    /* Poster-style typography */
+    h1 {
+      font-size: clamp(3rem, 8vw, 5rem);
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: var(--spacing-md);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    
+    .welcome {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      line-height: 1;
+      color: var(--mustard);
+      margin: var(--spacing-md) 0 var(--spacing-lg);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    
+    p.sub {
+      font-size: clamp(1rem, 2vw, 1.125rem);
+      color: var(--cream);
+      line-height: 1.7;
+      max-width: 60ch;
+      margin: 0 auto var(--spacing-lg);
+      opacity: 0.95;
+    }
+    
+    /* Content panel - cream background */
+    .card{
+      width: 100%;
+      max-width: 900px;
+      margin: var(--spacing-xl) auto;
+      display:flex; 
+      flex-direction: column;
+      gap: var(--spacing-lg);
+      padding: var(--spacing-xl) var(--spacing-lg);
+      background: var(--cream);
+      border: 3px solid var(--charcoal);
+    }
+    
+    /* Section containers */
+    .left, .right {
+      padding: 0;
+    }
+    
+    .left {
+      text-align: center;
+      margin-bottom: var(--spacing-xl);
+    }
+    
+    .right {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-md);
+    }
+    /* Poster-style solid buttons */
+    .btn{
+      appearance:none; 
+      border:none; 
+      cursor:pointer;
+      padding: 16px 32px; 
+      border-radius: var(--radius-card); 
+      font-weight:700; 
+      letter-spacing:0.05em;
+      text-transform: uppercase;
+      transition: all 0.2s ease;
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      width: 100%;
+    }
+    @media (min-width: 640px) {
+      .btn {
+        width: auto;
+        padding: 16px 40px;
+      }
+    }
+    .btn:focus-visible{
+      outline: 3px solid var(--green-main); 
+      outline-offset: 3px;
+    }
+    .btn.primary{
+      background: var(--green-main);
+      color: var(--cream);
+      border: 3px solid var(--charcoal);
+      font-weight: 700;
+    }
+    .btn.primary:hover{
+      transform: scale(1.02);
+      background: #0a4a30;
+    }
+    .btn.primary:active{
+      transform: scale(0.98);
+    }
+    .btn.ghost{
+      background: var(--cream);
+      color: var(--green-main); 
+      border: 3px solid var(--green-main);
+    }
+    .btn.ghost:hover{
+      background: var(--mustard);
+      color: var(--charcoal);
+      border-color: var(--charcoal);
+    }
+    .hint{
+      font-size: 0.875rem; 
+      color: var(--text-secondary); 
+      margin-top: var(--spacing-xs);
+    }
+    form{
+      display:grid; 
+      gap: var(--spacing-md);
+      margin-top: var(--spacing-md);
+    }
+    label{
+      font-weight:600; 
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      margin-bottom: var(--spacing-xs);
+    }
+    
+    /* Solid poster-style inputs */
+    input[type="email"], 
+    input[type="password"]{
+      width:100%; 
+      padding: 16px 20px; 
+      border-radius: var(--radius-input); 
+      border: 2px solid var(--charcoal);
+      background: var(--cream);
+      color: var(--text-primary); 
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+    input::placeholder {
+      color: var(--text-secondary);
+      opacity: 0.7;
+    }
+    input:focus {
+      outline: none;
+      border-color: var(--green-main);
+      border-width: 3px;
+      background: #fff;
+    }
+    
+    .split{
+      display:grid; 
+      grid-template-columns:1fr 1fr; 
+      gap: var(--spacing-sm);
+    }
+    @media (max-width: 640px) {
+      .split {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .roles{
+      display:grid; 
+      gap: var(--spacing-sm);
+      margin-top: var(--spacing-md);
+    }
+    .role-card{
+      display:flex; 
+      align-items:center; 
+      gap: var(--spacing-md); 
+      padding: var(--spacing-md) var(--spacing-lg); 
+      border: 3px solid var(--charcoal); 
+      border-radius: var(--radius-card); 
+      background: var(--cream);
+      cursor:pointer;
+      transition: all 0.2s ease;
+      min-height: 64px;
+    }
+    .role-card:hover {
+      background: var(--mustard);
+      transform: scale(1.02);
+      border-color: var(--green-main);
+    }
+    .role-card input{
+      accent-color: var(--green-main); 
+      transform: scale(1.3);
+      cursor: pointer;
+    }
+    .role-title{
+      font-size: clamp(1.25rem, 3vw, 1.5rem);
+      color: var(--text-primary);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .note{
+      font-size: 0.875rem; 
+      color: var(--text-secondary); 
+      margin-top: var(--spacing-xs);
+      line-height: 1.6;
+    }
+    /* Footer band - charcoal */
+    footer{
+      background: var(--charcoal);
+      color: var(--cream);
+      padding: var(--spacing-lg); 
+      text-align:center; 
+      font-size: 0.875rem;
+      margin-top: auto;
+      border-top: 3px solid var(--green-main);
+    }
+    .hidden{display:none !important}
+    
+    /* Mobile-first responsive adjustments */
+    @media (max-width: 640px) {
+      main {
+        padding: var(--spacing-md) var(--spacing-sm);
+      }
+      .card {
+        padding: var(--spacing-lg) var(--spacing-md);
+      }
+      .welcome {
+        margin: var(--spacing-sm) 0 var(--spacing-md);
+      }
+      h1 {
+        margin-bottom: var(--spacing-xs);
+      }
+    }
+    
+    @media (min-width: 768px) {
+      .card {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--spacing-xl);
+        padding: var(--spacing-xl);
+      }
+      .left {
+        text-align: left;
+        margin-bottom: 0;
+        flex: 1.2;
+      }
+      .right {
+        flex: 1;
+      }
+    }
+    
+    /* Toast notifications - solid poster style */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--cream);
+      color: var(--text-primary);
+      padding: 16px 24px;
+      border-radius: var(--radius-card);
+      border: 3px solid var(--charcoal);
+      z-index: 1000;
+      font-weight: 600;
+      font-size: 0.95rem;
+      animation: slideIn 0.3s ease;
+      max-width: 320px;
+    }
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .toast.info { 
+      background: var(--accent-blue);
+      color: var(--cream);
+      border-color: var(--charcoal);
+    }
+    .toast.error { 
+      background: var(--brick-red);
+      color: var(--cream);
+      border-color: var(--charcoal);
+    }
+    @media (max-width: 600px) {
+      .toast { 
+        right: 16px; 
+        left: 16px; 
+        max-width: none; 
+        bottom: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="#">
+      <div class="logo-mark" aria-hidden="true">G</div>
+      <span>GarageGoods</span>
+    </a>
+  </header>
+
+  <main>
+    <div class="hero-section">
+      <h1>GarageGoods</h1>
+      <div class="welcome" aria-label="Welcome">Welcome!</div>
+      <p class="sub">Neighbor-to-neighbor cottage food, made easy. Turn spare garages into code‑compliant micro‑studios and share delicious homemade items with your community.</p>
+    </div>
+
+    <div class="card" role="region" aria-label="Welcome and authentication">
+      <div class="right">
+        <!-- Initial choice -->
+        <div id="choiceView">
+          <div class="split">
+            <button type="button" class="btn primary" id="loginBtn">Login</button>
+            <button type="button" class="btn ghost" id="createBtn">Create an account</button>
+          </div>
+          <div class="hint">Choose an option to begin.</div>
+        </div>
+
+        <!-- Login: only Email + Password -->
+        <form id="loginView" class="hidden" aria-labelledby="loginTitle">
+          <h2 id="loginTitle" style="margin:0 0 .25rem 0; color:var(--green-main); font-size:1.25rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em">Login</h2>
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required/>
+
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" name="password" type="password" placeholder="••••••••" autocomplete="current-password" required/>
+
+          <button type="submit" class="btn primary" style="width:100%; margin-top:6px">Continue</button>
+        </form>
+
+        <!-- Create Account: pick role first -->
+        <form id="createView" class="hidden" aria-labelledby="createTitle">
+          <h2 id="createTitle" style="margin:0 0 .25rem 0; color:var(--green-main); font-size:1.25rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em">Create an account</h2>
+
+          <div class="roles" role="radiogroup" aria-label="Choose your path">
+            <label class="role-card">
+              <input type="radio" name="role" value="seller" required>
+              <div>
+                <div class="role-title">Set up GarageGoods shop</div>
+                <div class="hint">We’ll guide you through products, pricing, labels, and pickup.</div>
+              </div>
+            </label>
+            <label class="role-card">
+              <input type="radio" name="role" value="buyer" required>
+              <div>
+                <div class="role-title">Become a Buyer</div>
+                <div class="hint">Find nearby homemade items, preorder, and pick up on time.</div>
+              </div>
+            </label>
+          </div>
+
+          <div class="note">You can add your <strong>Garage Shop</strong> anytime from your profile settings.</div>
+
+          <div class="split" style="margin-top:8px">
+            <button type="button" class="btn ghost" id="backToChoice">Back</button>
+            <button type="submit" class="btn primary">Continue</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © GarageGoods
+  </footer>
+
+  <script>
+    // Toast notification helper
+    function showToast(message, type = 'info') {
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      setTimeout(() => {
+        toast.style.animation = 'slideIn 0.3s ease reverse';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+    const choiceView = document.getElementById('choiceView');
+    const loginView = document.getElementById('loginView');
+    const createView = document.getElementById('createView');
+
+    document.getElementById('loginBtn').addEventListener('click', () => {
+      choiceView.classList.add('hidden');
+      loginView.classList.remove('hidden');
+      document.getElementById('loginEmail').focus();
+    });
+
+    document.getElementById('createBtn').addEventListener('click', () => {
+      choiceView.classList.add('hidden');
+      createView.classList.remove('hidden');
+      // focus first radio
+      const firstRadio = createView.querySelector('input[type="radio"]');
+      if(firstRadio) firstRadio.focus();
+    });
+
+    document.getElementById('backToChoice').addEventListener('click', () => {
+      createView.classList.add('hidden');
+      choiceView.classList.remove('hidden');
+    });
+
+    // Demo submit handlers
+    loginView.addEventListener('submit', (e) => {
+      e.preventDefault();
+      // Demo: In a real app, this would authenticate and redirect
+      const email = document.getElementById('loginEmail').value;
+      showToast('Login demo: proceed to your dashboard.', 'info');
+    });
+
+    createView.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const role = createView.querySelector('input[name="role"]:checked')?.value;
+      if(!role) { 
+        showToast('Please choose an option.', 'error');
+        return; 
+      }
+      
+      // Store user data in localStorage
+      const email = createView.querySelector('input[name="email"]')?.value || '';
+      localStorage.setItem('gg_user_email', email);
+      localStorage.setItem('gg_user_role', role);
+      
+      // Navigate based on role
+      if(role === 'seller') {
+        window.location.href = 'GarageGoodsOnboarding.html';
+      } else {
+        window.location.href = 'FinalPage.html';
+      }
+    });
+    }); // End DOMContentLoaded
+  </script>
+</body>
+</html>
